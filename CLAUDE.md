@@ -115,8 +115,10 @@ to fix. Kendall changes those settings, not you.
 
 **Dec 10 (last Hnry pay):** Essentials already holds December's share, so no
 Essentials top-up and no Leave transfer (both done from the freed float).
-**$400 → Leave** (repays a 21 Nov shopping draw); ~A$700 → BLOW via Wise;
-~$1,700 → Emergency (with the first salary's $600 the
+(revised 3 Dec) ~$890 → Essentials (Dec rent share, after $900 went on
+shopping 1 Dec); $500 → Leave (repays $300 borrowed 26–27 Nov + ~$200 to get
+to Dec 10); ~A$400 → clear the BNZ Visa (NZ$488.14); ~A$700 → BLOW via Wise;
+~$1,000 → Emergency (with the first salary's $600 the
 safety net reaches $12k, after which the $600 goes to Sharesies); the rest
 stays in Spending for Dec 10–21. There's no Leave draw on Dec 10: the 9 Nov
 draw ($310) and the $10 left from the October sick day were taken on 18 Nov.
