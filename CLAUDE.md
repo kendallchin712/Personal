@@ -177,6 +177,12 @@ carries Christmas in NZ.
 - **Work expenses** go on the **Hnry Business Mastercard** so they're captured
   as deductions (e.g. Notion). A FY26/27 expense register doesn't exist yet;
   offer to start one.
+- **ABN business (Dec 2026):** still employed at Bedford Lane, and negotiating
+  with a new ABN client. ~$31k ABN income Jul–Nov 2026, so the business is in
+  profit for FY26/27. Planning a Mac mini (buy ~Feb 2027 from Spending, after
+  the $5k Up Emergency goal; claim the business-use % via Hnry under the $20k
+  instant asset write-off; keep a 4-week use log). Watch the $75k GST
+  threshold if the new client adds a lot of ABN income (salary doesn't count).
 - **Open questions for Hnry:** temporary-resident status (affects tax on NZ
   income and selling NZ shares), Hnry's pricing change.
 - **Super is settled:** Bedford Lane pays 12% Super Guarantee: on each invoice
