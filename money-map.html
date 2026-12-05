@@ -208,6 +208,10 @@
   .netnote b { color: var(--ink); font-weight: 650; }
   .card .bal .per { font-size: 13px; color: var(--muted); font-weight: 600; }
 
+  .upstat { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 11.5px; color: var(--faint); }
+  .upstat.live { color: var(--good); }
+  .upstat.off { color: var(--warn); }
+  .asnote { color: var(--faint); }
   footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--faint); }
 
   @media (max-width: 620px) {
@@ -222,24 +226,24 @@
 
   <header class="mast">
     <h1>Money Map</h1>
-    <span class="asof num">Kendall Chin · as at 3 Dec 2026 · all figures AUD</span>
+    <span class="asof num">Kendall Chin · as at 5 Dec 2026 · all figures AUD</span>
   </header>
 
   <!-- HERO -->
   <div class="hero">
     <p class="eyebrow">Day-to-day money · what you actually spend from</p>
-    <div class="figure num">$13,352<span class="cur">AUD</span></div>
+    <div class="figure num"><span id="d2d-hero">$13,305</span><span class="cur">AUD</span></div>
     <p class="sub">Every splurge, buffer and card decision runs on <b>this</b> number. Your long-term wealth is walled off — out of sight, hands off.</p>
 
     <div class="compbar" role="img" aria-label="Day-to-day money is 19% of net worth; long-term hands-off wealth is 81%">
-      <span class="seg-cash" style="width:19.0%"></span>
-      <span class="seg-ret" style="width:81.0%"></span>
+      <span id="bar-cash" class="seg-cash" style="width:19.0%"></span>
+      <span id="bar-ret" class="seg-ret" style="width:81.0%"></span>
     </div>
     <div class="legend">
-      <div><span class="dot seg-cash"></span>Day-to-day <b class="num">$13,352</b></div>
+      <div><span class="dot seg-cash"></span>Day-to-day <b class="num" id="d2d-legend">$13,305</b></div>
       <div><span class="dot seg-ret"></span>Long-term · hands-off <b class="num">$56,872</b></div>
     </div>
-    <p class="totalline">Total net worth <b class="num">$70,224 AUD</b>. Since 21 Nov about <b>$1,320 of clothes/shopping</b> (Stolen Girlfriends Club $821.60, CSB $176.97, Leelo Active $154.56, Muscle Republic $115, Uniqlo $49.90), funded by $900 from Essentials and $300 from Leave. Spending <b>$18</b>, Wise <b>A$0</b>, 7 days to Dec 10. BNZ Visa is now <b>−NZ$488</b> (20.95%) and the Fire Extinguisher fell <b>NZ$547</b>. Safety net <b>~78%</b>.</p>
+    <p class="totalline">Total net worth <b class="num" id="networth">$70,177 AUD</b>. <span class="asnote">Notes as at 5 Dec:</span> since 21 Nov about <b>$1,320 of clothes/shopping</b> (Stolen Girlfriends Club $821.60, CSB $176.97, Leelo Active $154.56, Muscle Republic $115, Uniqlo $49.90), funded by $900 from Essentials and $300 from Leave. Spending <b>$70</b>, Wise <b>A$0</b>, 5 days to Dec 10. BNZ Visa is now <b>−NZ$488</b> (20.95%) and the Fire Extinguisher fell <b>NZ$547</b>. Safety net <b>~78%</b>.</p>
   </div>
 
   <!-- ACCOUNTS -->
@@ -247,12 +251,12 @@
     <div class="sec-head"><h2>Day-to-day accounts</h2><span class="hint">the only money that governs spending</span></div>
 
     <div class="group">
-      <div class="group-label"><span class="flag">🇦🇺</span> Australia · Up</div>
+      <div class="group-label"><span class="flag">🇦🇺</span> Australia · Up <span id="up-status" class="upstat">snapshot 5 Dec</span></div>
       <div class="cards">
-        <div class="card"><span class="name">Up — Spending</span><span class="bal num">$18</span><span class="native num">+$1,012 from Essentials 1 Dec · −$821.60 Stolen Girlfriends Club · Wise now A$0</span><span class="chip crit">Nearly empty · borrow ~$200 from Leave to Dec 10</span></div>
-        <div class="card"><span class="name">Up — Essentials (rent + bills)</span><span class="bal num">$1,043</span><span class="native num">−$112 + −$900 to Spending 1 Dec · Prime $12.99 covered · $2,120 target before rent ($1,900.52 + subs)</span><span class="chip crit">~$1,077 under target · rent share needs the first $980 salary in before ~17 Dec</span></div>
-        <div class="card"><span class="name">Up — Emergency fund</span><span class="bal num">$4,475</span><span class="native num">5.35% Grow saver · +$24.91 interest 1 Dec · round-ups</span><span class="chip good">Safety net · tranche 1</span></div>
-        <div class="card"><span class="name">Up — Leave / Time off</span><span class="bal num">$3,123</span><span class="native num">−$200 26 Nov, −$100 27 Nov to Spending · ≈ 10.8 unpaid days at $288.46</span><span class="chip warn">Repay $300 (+ any new draw) on Dec 10</span></div>
+        <div class="card" data-up="spending"><span class="name">Up — Spending</span><span class="bal num">$70</span><span class="native num">+$1,012 from Essentials 1 Dec · −$821.60 Stolen Girlfriends Club · Wise now A$0</span><span class="chip crit">Nearly empty · ~$14/day to Dec 10 · borrow from Leave if needed</span></div>
+        <div class="card" data-up="essentials"><span class="name">Up — Essentials (rent + bills)</span><span class="bal num">$1,043</span><span class="native num">−$112 + −$900 to Spending 1 Dec · Prime $12.99 covered · $2,120 target before rent ($1,900.52 + subs)</span><span class="chip crit">~$1,077 under target · rent share needs the first $980 salary in before ~17 Dec</span></div>
+        <div class="card" data-up="emergency"><span class="name">Up — Emergency fund</span><span class="bal num">$4,475</span><span class="native num">5.35% Grow saver · +$24.91 interest 1 Dec · round-ups</span><span class="chip good">Safety net · tranche 1</span></div>
+        <div class="card" data-up="leave"><span class="name">Up — Leave / Time off</span><span class="bal num">$3,023</span><span class="native num">−$200 26 Nov, −$100 27 Nov, −$100 since to Spending · ≈ 10.5 unpaid days at $288.46</span><span class="chip warn">Repay $400 borrowed (+ any new draw) on Dec 10</span></div>
         <div class="card"><span class="name">Up — Alice</span><span class="bal num">$0</span><span class="native num">saver closed 1 Dec · final interest $0.04 to Spending</span><span class="chip neu">Closed · not counted</span></div>
       </div>
     </div>
@@ -309,9 +313,9 @@
   <section>
     <div class="sec-head"><h2>What to do, in order</h2></div>
     <ol class="actions">
-      <li><span class="idx">1</span><span class="t">Now: get to Dec 10, and clear the BNZ Visa</span><span class="prio crit">Now</span><span class="d">Spending $18, Wise A$0, 7 days to go: borrow <b>~$200 from Leave</b> (not Emergency). Essentials is $1,043 after $900 of it went on the 1 Dec shopping, so December's $1,900.52 rent share needs ~$890 back on Dec 10. BNZ Visa owes <b>NZ$488.14</b> at 20.95%: clear it in full by its due date. The Fire Extinguisher dropped NZ$546.57: if that was spending, it comes back from the Dec 10 pay before anything else goes to Emergency. ClassPass charged $89 on 29 Nov: cancel now so it doesn't renew ~29 Dec.</span></li>
+      <li><span class="idx">1</span><span class="t">Now: get to Dec 10, and clear the BNZ Visa</span><span class="prio crit">Now</span><span class="d">Spending $70, Wise A$0, 5 days to go (~$14/day): borrow from <b>Leave</b> if needed (not Emergency). Essentials is $1,043 after $900 of it went on the 1 Dec shopping, so December's $1,900.52 rent share needs ~$890 back on Dec 10. BNZ Visa owes <b>NZ$488.14</b> at 20.95%: clear it in full by its due date. The Fire Extinguisher dropped NZ$546.57: if that was spending, it comes back from the Dec 10 pay before anything else goes to Emergency. ClassPass charged $89 on 29 Nov: cancel now so it doesn't renew ~29 Dec.</span></li>
       <li><span class="idx">2</span><span class="t">Spare in Essentials released ✓</span><span class="prio low">Done</span><span class="d">Essentials used to float Mona's and Gen's shares; it doesn't need to now. Done 20–21 Nov: Essentials kept $2,217 (December's $1,900.52 share + bills + a small buffer); <b>$1,000 → Leave</b> (replaces the Dec 10 Leave transfer; Leave $3,423 ≈ 11.9 unpaid days at $288.46) and <b>$400 → Spending</b> (≈ $47/day to Dec 10 with Wise).</span></li>
-      <li><span class="idx">3</span><span class="t">Dec 10 — last Hnry pay (November, 19 days, ~$4,450–4,520)</span><span class="prio high">High</span><span class="d">In order: <b>~$890 → Essentials</b> (December rent share + bills) · <b>$500 → Leave</b> ($300 borrowed 26–27 Nov + ~$200 now; Leave back to $3,423) · <b>~A$400 → BNZ Visa</b> via Wise · ~A$700 → BLOW via Wise · <b>~$1,000 → Emergency</b> · rest (~$1,000) stays in Spending to 21 Dec.</span></li>
+      <li><span class="idx">3</span><span class="t">Dec 10 — last Hnry pay (November, 19 days, ~$4,450–4,520)</span><span class="prio high">High</span><span class="d">In order: <b>~$890 → Essentials</b> (December rent share + bills) · <b>$500 → Leave</b> ($400 borrowed since 26 Nov + ~$100 now; Leave back to ~$3,523, above its $3,423 target) · <b>~A$400 → BNZ Visa</b> via Wise · ~A$700 → BLOW via Wise · <b>~$1,000 → Emergency</b> · rest (~$1,000) stays in Spending to 21 Dec.</span></li>
       <li><span class="idx">4</span><span class="t">From 1 Dec: salaried, $75k + 12% super, paid fortnightly</span><span class="prio med">Medium</span><span class="d">~$2,326 net a fortnight. Each pay: <b>$980 → Essentials</b> (rent share + bills) · <b>$600 → Emergency</b> until the safety net hits $12k, then to a Sharesies index fund · ~$746 stays in Spending (~$53/day). Summer pays will be light: top each up from Leave by $288.46 per unpaid day on the payslip. Ask Bedford Lane: first pay date, and whether the shutdown is paid or leave can be taken in advance.</span></li>
       <li><span class="idx">5</span><span class="t">Top up BLOW ~A$700 via Wise from the Dec 10 pay</span><span class="prio med">Medium</span><span class="d">BLOW is NZ$207 — not enough for the one-way flight back (not booked yet) plus six weeks of NZ extras. Without a top-up, it comes out of the Fire Extinguisher (your safety net).</span></li>
       <li><span class="idx">6</span><span class="t">Keep only genuinely-NZD bills on the BNZ card</span><span class="prio low">Low</span><span class="d">Spotify's a NZD sub paid from NZD money — no FX loss, leave it. Just clear the Advantage Visa in full each month so 20.95% never bites. Only guard against <b>AUD</b>-billed charges on the NZD card.</span></li>
@@ -351,14 +355,14 @@
     <div class="sec-head"><h2>Safety net goal</h2><span class="hint">4 months of essentials · two tranches, both liquid</span></div>
     <div class="panel">
       <div class="goalhead">
-        <span class="amt num">$9,328 <small>of $12,000 target</small></span>
-        <span class="chip warn">78% there</span>
+        <span class="amt num"><span id="net-amt">$9,329</span> <small>of $12,000 target</small></span>
+        <span class="chip warn" id="net-pct">78% there</span>
       </div>
-      <div class="goaltrack" role="img" aria-label="Safety net 78 percent of the way to the 12,000 dollar target"><span style="width:78%"></span></div>
+      <div class="goaltrack" id="net-track" role="img" aria-label="Safety net 78 percent of the way to the 12,000 dollar target"><span id="net-bar" style="width:78%"></span></div>
       <div class="goalrow num">
-        <div><span class="gl">Up Emergency 🇦🇺</span><span class="gv">$4,475 · instant</span></div>
+        <div><span class="gl">Up Emergency 🇦🇺</span><span class="gv" id="net-up">$4,475 · instant</span></div>
         <div><span class="gl">BNZ Fire Extinguisher 🇳🇿</span><span class="gv">$4,854 · ~2-day pull</span></div>
-        <div><span class="gl">Still to save</span><span class="gv">$2,672</span></div>
+        <div><span class="gl">Still to save</span><span class="gv" id="net-left">$2,671</span></div>
       </div>
       <p class="netnote"><b>Nen's money is the safety net</b> — kept liquid in the Fire Extinguisher pot (now NZ$6,067, down NZ$547), not locked in a term deposit. It's your deep reserve, reachable via Wise in a day or two if Melbourne needs it. You've kept the rest (BLOW + Insurance) aside for NZD bills — smart, no FX loss. Combined cover is now <b>~78%</b>; ~$1,000 from the Dec 10 pay plus $600 a fortnight from salary closes the <b>~$2.7k</b> gap by early January.</p>
     </div>
@@ -376,7 +380,128 @@
   </section>
 
   <footer>
-    Snapshot built from your Up, BNZ, Wise, KiwiSaver, Sharesies &amp; AustralianSuper. NZD converted at ~0.80. Updated 3 Dec 2026. Tracks spendable money + retirement, not possessions. Figures rounded; not financial advice — a picture to act from.
+    Snapshot built from your Up, BNZ, Wise, KiwiSaver, Sharesies &amp; AustralianSuper. NZD converted at ~0.80. Updated 5 Dec 2026. Tracks spendable money + retirement, not possessions. Figures rounded; not financial advice — a picture to act from.
   </footer>
 
 </div>
+
+
+
+
+<script>
+(() => {
+  // Static parts of the snapshot (AUD) that Up does not cover.
+  const NON_UP_D2D = 4694;      // Wise + BNZ accounts, net of the Visa
+  const LONG_TERM = 56872;      // KiwiSaver + AustralianSuper + Sharesies
+  const FIRE_EXT = 4854;        // BNZ Fire Extinguisher, safety-net tranche 2
+  const NET_TARGET = 12000;
+  // The Up connector's display name: "Up MCP" in Claude Code sessions; "Up" kept as a fallback.
+  const SERVERS = ["Up MCP", "Up"];
+  const $ = (id) => document.getElementById(id);
+  const aud = (n) => (n < 0 ? "−$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-AU");
+  const keyFor = (name) => {
+    const n = String(name || "").toLowerCase();
+    if (n.includes("spending")) return "spending";
+    if (n.includes("essential")) return "essentials";
+    if (n.includes("emergency")) return "emergency";
+    if (n.includes("leave")) return "leave";
+    return null;
+  };
+  const snapshot = {};
+  document.querySelectorAll("[data-up]").forEach((c) => {
+    snapshot[c.dataset.up] = {
+      bal: c.querySelector(".bal").textContent,
+      note: c.querySelector(".native").textContent,
+    };
+  });
+  const TOTAL_IDS = ["d2d-hero","d2d-legend","networth","net-amt","net-pct","net-up","net-left"];
+  const savedText = Object.fromEntries(TOTAL_IDS.map((id) => [id, $(id).textContent]));
+  const savedWidth = Object.fromEntries(["bar-cash","bar-ret","net-bar"].map((id) => [id, $(id).style.width]));
+  const savedAria = $("net-track").getAttribute("aria-label");
+  const status = (text, cls) => { const s = $("up-status"); s.textContent = text; s.className = "upstat " + (cls || ""); };
+
+  function showSnapshot(msg) {
+    document.querySelectorAll("[data-up]").forEach((c) => {
+      const k = c.dataset.up;
+      c.querySelector(".bal").textContent = snapshot[k].bal;
+      c.querySelector(".native").textContent = snapshot[k].note;
+    });
+    TOTAL_IDS.forEach((id) => { $(id).textContent = savedText[id]; });
+    Object.entries(savedWidth).forEach(([id, w]) => { $(id).style.width = w; });
+    $("net-track").setAttribute("aria-label", savedAria);
+    status(msg, "off");
+  }
+
+  function render(result) {
+    const rows = (result && result.payload && result.payload.data) || [];
+    const bal = {};
+    for (const r of rows) {
+      const a = r && r.attributes; if (!a || !a.balance) continue;
+      if (a.balance.currencyCode && a.balance.currencyCode !== "AUD") continue;
+      const k = keyFor(a.displayName); const v = Number(a.balance.value);
+      if (k && Number.isFinite(v)) bal[k] = v;
+    }
+    if (!Object.keys(bal).length) { showSnapshot("Up returned no accounts · showing 5 Dec snapshot"); return; }
+    const when = result.cache && result.cache.storedAt ? new Date(result.cache.storedAt) : new Date();
+    const stamp = when.toLocaleString("en-AU", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+    document.querySelectorAll("[data-up]").forEach((c) => {
+      const k = c.dataset.up;
+      if (k in bal) {
+        c.querySelector(".bal").textContent = aud(bal[k]);
+        c.querySelector(".native").textContent = "Live from Up · " + stamp;
+      }
+    });
+    const upTotal = Object.values(bal).reduce((s, v) => s + v, 0);
+    const d2d = upTotal + NON_UP_D2D, nw = d2d + LONG_TERM;
+    $("d2d-hero").textContent = aud(d2d);
+    $("d2d-legend").textContent = aud(d2d);
+    $("networth").textContent = aud(nw) + " AUD";
+    if (nw > 0 && d2d >= 0) {
+      const pc = (d2d / nw) * 100;
+      $("bar-cash").style.width = pc.toFixed(1) + "%";
+      $("bar-ret").style.width = (100 - pc).toFixed(1) + "%";
+    }
+    if ("emergency" in bal) {
+      const net = bal.emergency + FIRE_EXT;
+      const pct = Math.max(0, Math.min(100, Math.round((net / NET_TARGET) * 100)));
+      $("net-amt").textContent = aud(net);
+      $("net-pct").textContent = pct + "% there";
+      $("net-bar").style.width = pct + "%";
+      $("net-track").setAttribute("aria-label", "Safety net " + pct + " percent of the way to the 12,000 dollar target");
+      $("net-up").textContent = aud(bal.emergency) + " · instant";
+      $("net-left").textContent = aud(Math.max(0, NET_TARGET - net));
+    }
+    status((result.cache && result.cache.revalidating ? "refreshing · " : "live · ") + stamp, "live");
+  }
+
+  const fixes = {
+    needs_reauth: "Reconnect Up in Settings → Connectors · showing 5 Dec snapshot",
+    server_not_connected: "Add the Up connector in Settings → Connectors · showing 5 Dec snapshot",
+    selection_required: "Choose which Up connector to use · showing 5 Dec snapshot",
+    not_in_manifest: "Up not allowed for this page · showing 5 Dec snapshot",
+    approval_required: "Up needs your approval · showing 5 Dec snapshot",
+    blocked_by_policy: "Up blocked by policy · showing 5 Dec snapshot",
+  };
+  let hadData = false;
+  (async () => {
+    const mcp = await (window.claude && typeof window.claude.use === "function" ? window.claude.use("mcp") : Promise.resolve(null)).catch(() => null);
+    if (!mcp) { status("snapshot 5 Dec"); return; }
+    status("loading from Up…");
+    let si = 0, unsub = null;
+    const watch = () => { unsub = mcp.watchTool(SERVERS[si], "list_accounts", { pageSize: 50 }, (ev) => {
+      if (ev.type === "data") { hadData = true; render(ev.result); return; }
+      const code = ev.error && ev.error.code;
+      if ((code === "server_not_connected" || code === "server_not_found") && !hadData && si + 1 < SERVERS.length) {
+        if (unsub) unsub();
+        si += 1; watch(); return;
+      }
+      if (fixes[code]) { hadData = false; showSnapshot(fixes[code]); return; }
+      if (code === "not_granted" || code === "capability_disabled" || code === "capability_removed") { showSnapshot("snapshot 5 Dec"); return; }
+      // Transient: keep whatever is showing.
+      if (!hadData) showSnapshot("Up unreachable just now · showing 5 Dec snapshot");
+      else status("Up unreachable · last live data kept", "off");
+    }, { cache: { staleTime: 5 * 60 * 1000, gcTime: 24 * 60 * 60 * 1000 }, refetchInterval: 15 * 60 * 1000 }); };
+    watch();
+  })();
+})();
+</script>

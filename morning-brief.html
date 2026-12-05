@@ -122,7 +122,7 @@ footer { font-size: 12px; color: var(--muted); padding-top: 4px; }
     <ul id="next-list"></ul>
   </section>
 
-  <footer id="foot">Oura reads live while this page is open. Up balances are pulled by your 8am routine.</footer>
+  <footer id="foot">Oura and Up read live while this page is open. Targets and the BNZ figure come from your 8am routine.</footer>
 </main>
 
 <script>
@@ -246,7 +246,47 @@ footer { font-size: 12px; color: var(--muted); padding-top: 4px; }
   }
   function pickLatest(arr) { var best = null; arr.forEach(function (x) { if (x && x.day && (!best || x.day > best.day)) best = x; }); return best; }
 
-  // ---- Up balances (written daily by the routine into db) ----
+  // ---- Up balances: live from the Up MCP connector, else the routine's db snapshot ----
+  // The db doc also carries targets, the manual BNZ figure and links.
+  var lastDoc = null, live = null, liveNote = "";
+  function upAccounts(p) {
+    if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { return null; } }
+    var rows = p && Array.isArray(p.data) ? p.data : null;
+    if (!rows) return null;
+    var out = {};
+    rows.forEach(function (r) {
+      var a = r && r.attributes;
+      if (!a || !a.balance) return;
+      var v = parseFloat(a.balance.value), n = String(a.displayName || "");
+      if (isNaN(v)) return;
+      if (a.accountType === "TRANSACTIONAL") out.spending = v;
+      else if (/Essentials/i.test(n)) out.essentials = v;
+      else if (/Emergency/i.test(n)) out.emergency = v;
+      else if (/Leave/i.test(n)) out.leave = v;
+    });
+    return Object.keys(out).length ? out : null;
+  }
+  function upErrCopy(code) {
+    switch (code) {
+      case "needs_reauth": return "Up needs reconnecting in claude.ai Settings → Connectors. Showing this morning's balances.";
+      case "server_not_connected": return "Add the Up connector in claude.ai Settings → Connectors for live balances. Showing this morning's balances.";
+      case "not_in_manifest": return "Up access is off for this page. Showing this morning's balances.";
+      case "approval_required": return "Up needs your OK for this page. Reload and allow it. Showing this morning's balances.";
+      case "selection_required": return "You have more than one Up connection. Choose one when Claude asks. Showing this morning's balances.";
+      default: return "Couldn't reach Up just now. Showing this morning's balances.";
+    }
+  }
+  function render() {
+    var doc = lastDoc ? JSON.parse(JSON.stringify(lastDoc)) : (live ? {} : null);
+    if (doc && live) {
+      doc.accounts = Object.assign({}, doc.accounts || {}, live.accounts);
+      doc.updatedAt = live.at;
+      doc.source = "live from Up";
+      doc.isLive = true;
+    }
+    renderMoney(doc);
+  }
+
   function renderMoney(doc) {
     var el = $("#money-content");
     if (!doc) {
@@ -278,7 +318,8 @@ footer { font-size: 12px; color: var(--muted); padding-top: 4px; }
         '<div class="row"><span class="k">Safety net</span><span class="v">' + Math.round(pct(net, netT)) + '%</span>' +
           '<div class="bar"><i style="width:' + pct(net, netT) + '%"></i></div><span class="sub">Up Emergency ' + money(emer) + ' + BNZ Fire Extinguisher ' + money(fire) + ' of ' + money(netT) + '</span></div>' +
       '</div>' +
-      '<p class="small ' + (ageH > 30 ? 'notice' : 'muted') + '">' + (ageH > 30 ? "This morning's update didn't run. " : "") + 'Up balances as of ' + esc(stampTxt) + (doc.source ? ' · ' + esc(doc.source) : '') + '</p>';
+      '<p class="small ' + (!doc.isLive && ageH > 30 ? 'notice' : 'muted') + '">' + (!doc.isLive && ageH > 30 ? "This morning's update didn't run. " : "") + 'Up balances as of ' + esc(stampTxt) + (doc.source ? ' · ' + esc(doc.source) : '') + '</p>' +
+      (liveNote ? '<p class="small notice">' + esc(liveNote) + '</p>' : '');
 
     if (doc.links && doc.links.moneyMap) { var l = $("#mm-link"); l.href = doc.links.moneyMap; l.hidden = false; }
   }
@@ -313,14 +354,47 @@ footer { font-size: 12px; color: var(--muted); padding-top: 4px; }
           renderBody();
         }, { cache: { staleTime: 5 * 60 * 1000, gcTime: 6 * 60 * 60 * 1000 }, refetchInterval: 30 * 60 * 1000 });
       });
+
+      // The Up connector's display name: "Up MCP" in Claude Code sessions; "Up" kept as a fallback.
+      var UP_SERVERS = ["Up MCP", "Up"], upIdx = 0, upUnsub = null;
+      var upInput = { pageSize: 50 }, upRetried = false;
+      var watchUp = function () { upUnsub = mcp.watchTool(UP_SERVERS[upIdx], "list_accounts", upInput, function (ev) {
+        if (ev.type === "data") {
+          var r = ev.result || {};
+          var acc = upAccounts(r.payload != null ? r.payload : (r.content && r.content[0] && r.content[0].text));
+          if (acc) {
+            live = { accounts: acc, at: new Date((r.cache && r.cache.storedAt) || Date.now()).toISOString() };
+            liveNote = "";
+          }
+        } else {
+          var e = ev.error || {};
+          if ((e.code === "server_not_connected" || e.code === "server_not_found") && !live && upIdx + 1 < UP_SERVERS.length) {
+            if (upUnsub) upUnsub();
+            upIdx += 1; watchUp(); return;
+          }
+          if (["needs_reauth", "server_not_connected", "blocked_by_policy", "approval_required", "not_in_manifest", "selection_required", "not_granted", "capability_disabled", "capability_removed"].indexOf(e.code) >= 0) {
+            live = null;
+            liveNote = upErrCopy(e.code);
+          } else if (e.retryable && !upRetried) {
+            upRetried = true;
+            setTimeout(function () { mcp.invalidate(UP_SERVERS[upIdx], "list_accounts", upInput).catch(function () {}); }, Math.max(e.retryAfterMs || 0, 1500 + Math.random() * 2000));
+          } else if (!live) {
+            liveNote = upErrCopy(e.code);
+          }
+        }
+        if (lastDoc || live) render();
+      }, { cache: { staleTime: 5 * 60 * 1000, gcTime: 6 * 60 * 60 * 1000 }, refetchInterval: 15 * 60 * 1000 }); };
+      watchUp();
     }
 
     if (!db) {
-      $("#money-content").innerHTML = '<p class="muted">Open this page in Claude to see your balances.</p>';
+      if (!live) $("#money-content").innerHTML = '<p class="muted">Open this page in Claude to see your balances.</p>';
     } else {
       db.doc("brief/up").onSnapshot(function (snap) {
-        renderMoney(snap.exists ? snap.data() : null);
+        lastDoc = snap.exists ? snap.data() : null;
+        render();
       }, function (e) {
+        if (live) { render(); return; }
         $("#money-content").innerHTML = '<p class="notice">Couldn\'t load your balances (' + esc(e.code) + '). Reload to try again.</p>';
       });
     }

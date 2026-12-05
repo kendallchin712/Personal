@@ -33,7 +33,17 @@ names for people.
 All of this is private financial data. Deliver dashboards as files in chat.
 Don't publish them anywhere public.
 
-## Up API (`up-sync.py`)
+## Live Up data (connector) and the Up API (`up-sync.py`)
+
+- **Money Map and Morning Brief read Up balances live** through the claude.ai
+  Up connector (display name "Up MCP" in Claude Code; the pages fall back to
+  "Up"), tool `list_accounts`, while the page is open. The static numbers in
+  the pages are only a fallback snapshot.
+- In a session that has the connector (`mcp__Up_MCP__*` tools), use it instead
+  of `up-sync.py`.
+- On 6 Dec 2026 the `UP_TOKEN` was rejected (401). Kendall needs to make a new
+  token in the Up app for `up-sync.py` and the 8am routine to work again.
+
 
 - Reads the token from the `UP_TOKEN` environment variable (a real token is
   ~136 characters). The domain `api.up.com.au` is allowed in the environment's
@@ -78,6 +88,9 @@ to fix. Kendall changes those settings, not you.
    Keep their last values unless Kendall supplies new ones. Convert NZD → AUD
    at **~0.80**, the rate the files already use.
 4. Recalculate and update:
+   - the constants at the top of the Money Map's `<script>`: `NON_UP_D2D`
+     (Wise + BNZ net of the Visa, AUD), `LONG_TERM`, `FIRE_EXT`. The live Up
+     layer adds Up balances to these, so stale constants mean wrong live totals.
    - the hero day-to-day figure, composition-bar %, legend and total net worth
      (day-to-day = all Up + Wise + BNZ net of the Visa; long-term = KiwiSaver +
      AustralianSuper + Sharesies)
@@ -217,8 +230,9 @@ A scheduled routine runs this every morning at 8am Melbourne time:
 1. Clone `kendallchin712/Personal` if it isn't already there, check out
    `claude/personal-finances-q02plj`, and `git pull`.
 2. Check `UP_TOKEN` is set (print only its length) and run
-   `python3 up-sync.py --json`. If it fails, stop here. Don't write
-   guessed numbers anywhere; say what failed.
+   `python3 up-sync.py --json`. If it fails, skip steps 3–4 (the pages still
+   read Up live through the connector). Don't write guessed numbers anywhere;
+   say what failed.
 3. **Morning Brief data:** `ArtifactData` `get` collection `brief`, doc `up`
    on the Morning Brief URL. Then `set` it with `if_version` set to the
    version you just read. Write fresh `accounts` (Spending = the TRANSACTIONAL
