@@ -229,16 +229,19 @@ A scheduled routine runs this every morning at 8am Melbourne time:
 
 1. Clone `kendallchin712/Personal` if it isn't already there, check out
    `claude/personal-finances-q02plj`, and `git pull`.
-2. Check `UP_TOKEN` is set (print only its length) and run
-   `python3 up-sync.py --json`. If it fails, skip steps 3–4 (the pages still
-   read Up live through the connector). Don't write guessed numbers anywhere;
-   say what failed.
+2. Get Up balances from the Up connector first (`mcp__Up_MCP__list_accounts`,
+   pageSize 50; `source` = "Up MCP"). Only if that tool isn't in the session,
+   check `UP_TOKEN` (print only its length) and run `python3 up-sync.py --json`
+   (`source` = "Up API"). The scheduled task can't have connectors attached
+   (this org doesn't allow it), so the fallback may be all it has. If both
+   fail, skip steps 3–4 (the pages still read Up live). Don't write guessed
+   numbers anywhere; say what failed.
 3. **Morning Brief data:** `ArtifactData` `get` collection `brief`, doc `up`
    on the Morning Brief URL. Then `set` it with `if_version` set to the
    version you just read. Write fresh `accounts` (Spending = the TRANSACTIONAL
    account; Essentials, Emergency and `Leave/Time off` savers by name),
    `updatedAt` = the output of `date -u +%Y-%m-%dT%H:%M:%SZ` run at that
-   moment (never a remembered or guessed time) and `source` = "Up API". Keep `targets`,
+   moment (never a remembered or guessed time) and `source` as in step 2. Keep `targets`,
    `manual` and `links` as they were.
 4. **Money Map:** run the refresh workflow above (Up cards, hero, net worth,
    safety net, dates). Then `Artifact` `read` the Money Map URL and publish
