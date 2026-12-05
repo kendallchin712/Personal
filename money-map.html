@@ -412,8 +412,53 @@
     snapshot[c.dataset.up] = {
       bal: c.querySelector(".bal").textContent,
       note: c.querySelector(".native").textContent,
+      chip: c.querySelector(".chip") ? c.querySelector(".chip").textContent : "",
+      chipCls: c.querySelector(".chip") ? c.querySelector(".chip").className : "",
     };
   });
+
+  // Plan figures the live chips are worked out against.
+  const ESS_TARGET = 2120;        // your $1,900.52 rent share + ~$220 subscriptions, before rent (~18th)
+  const EMERGENCY_GOAL = 5000;    // Up Emergency goal for 31 Dec 2026
+  const LEAVE_DAY = 288.46;       // one unpaid salary day
+  const HNRY_LAST = new Date(2026, 11, 10);    // last Hnry pay, ~10 Dec
+  const SALARY_START = new Date(2026, 11, 15); // first salary pay, assumed Tue 15 Dec, then fortnightly
+  const nextPayday = () => {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    if (today <= HNRY_LAST) return HNRY_LAST;
+    const k = Math.max(0, Math.ceil((today - SALARY_START) / (14 * 864e5)));
+    return new Date(SALARY_START.getTime() + k * 14 * 864e5);
+  };
+  const setChip = (c, text, cls) => {
+    const el = c.querySelector(".chip"); if (!el) return;
+    el.textContent = text; el.className = "chip " + cls;
+  };
+  function liveChips(bal) {
+    const card = (k) => document.querySelector('[data-up="' + k + '"]');
+    if ("spending" in bal && card("spending")) {
+      const pay = nextPayday();
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const days = Math.max(1, Math.round((pay - today) / 864e5));
+      const perDay = bal.spending / days;
+      const when = pay.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
+      setChip(card("spending"), "~" + aud(perDay) + "/day for " + days + " day" + (days === 1 ? "" : "s") + " to payday (" + when + ")",
+        perDay < 20 ? "crit" : perDay < 40 ? "warn" : "good");
+    }
+    if ("essentials" in bal && card("essentials")) {
+      const gap = ESS_TARGET - bal.essentials;
+      setChip(card("essentials"), gap <= 0 ? "Covers your rent share + bills ✓" : aud(gap) + " under the " + aud(ESS_TARGET) + " before rent (~18th)",
+        gap <= 0 ? "good" : gap > 500 ? "crit" : "warn");
+    }
+    if ("emergency" in bal && card("emergency")) {
+      const gap = EMERGENCY_GOAL - bal.emergency;
+      setChip(card("emergency"), gap <= 0 ? aud(EMERGENCY_GOAL) + " goal reached ✓" : aud(gap) + " to the " + aud(EMERGENCY_GOAL) + " goal by 31 Dec",
+        gap <= 0 ? "good" : "warn");
+    }
+    if ("leave" in bal && card("leave")) {
+      const daysCovered = bal.leave / LEAVE_DAY;
+      setChip(card("leave"), "Covers ≈ " + daysCovered.toFixed(1) + " unpaid days at $" + LEAVE_DAY.toFixed(2), "neu");
+    }
+  }
   const TOTAL_IDS = ["d2d-hero","d2d-legend","networth","net-amt","net-pct","net-up","net-left"];
   const savedText = Object.fromEntries(TOTAL_IDS.map((id) => [id, $(id).textContent]));
   const savedWidth = Object.fromEntries(["bar-cash","bar-ret","net-bar"].map((id) => [id, $(id).style.width]));
@@ -425,6 +470,7 @@
       const k = c.dataset.up;
       c.querySelector(".bal").textContent = snapshot[k].bal;
       c.querySelector(".native").textContent = snapshot[k].note;
+      if (c.querySelector(".chip")) { c.querySelector(".chip").textContent = snapshot[k].chip; c.querySelector(".chip").className = snapshot[k].chipCls; }
     });
     TOTAL_IDS.forEach((id) => { $(id).textContent = savedText[id]; });
     Object.entries(savedWidth).forEach(([id, w]) => { $(id).style.width = w; });
@@ -471,6 +517,7 @@
       $("net-up").textContent = aud(bal.emergency) + " · instant";
       $("net-left").textContent = aud(Math.max(0, NET_TARGET - net));
     }
+    liveChips(bal);
     status((result.cache && result.cache.revalidating ? "refreshing · " : "live · ") + stamp, "live");
   }
 
