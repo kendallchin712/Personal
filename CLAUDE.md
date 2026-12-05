@@ -223,9 +223,14 @@ carries Christmas in NZ.
 - To update a page from a new session, `Artifact` `read` its URL first, then
   publish the repo file with `url` set to that URL, so the link stays the same.
 
-## Daily 8am routine
+## Daily 8am routine (paused 6 Dec 2026)
 
-A scheduled routine runs this every morning at 8am Melbourne time:
+**Paused.** Money Map, Morning Brief and the Life Dashboard
+(https://claude.ai/artifact/49GugbBcBUkd9ueXjyAwQq, dataset `up` = live
+`list_accounts` on the "Up MCP" connector; targets in dataset `uptargets`)
+all read Up live, and scheduled tasks can't have connectors in this org. The
+scheduled task `trig_01TceYxqK1qQxZqJkKjyyjbS` is disabled, not deleted. If it's
+turned back on, it needs a fresh `UP_TOKEN`. What it did:
 
 1. Clone `kendallchin712/Personal` if it isn't already there, check out
    `claude/personal-finances-q02plj`, and `git pull`.
