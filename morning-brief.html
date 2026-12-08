@@ -150,13 +150,13 @@ footer { font-size: 12px; color: var(--muted); padding-top: 4px; }
   $("#today").textContent = new Date().toLocaleDateString("en-AU", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
 
   // Paydays: the last Hnry pay ~10 Dec 2026, then salary fortnightly on a Tue/Wed.
-  // The salary dates assume a first pay on Tue 15 Dec; change SALARY_START once a payslip confirms it.
+  // Salary is paid fortnightly on Tuesdays: the first pay landed Tue 8 Dec 2026.
   // The rent reminder is ~17th (rent debits ~18th–19th).
   function nextOn(dom) {
     if (now.d <= dom) return { y: now.y, m: now.m, d: dom };
     var n = addMonths(now, 1); return { y: n.y, m: n.m, d: dom };
   }
-  var HNRY_LAST = { y: 2026, m: 12, d: 10 }, SALARY_START = { y: 2026, m: 12, d: 15 };
+  var HNRY_LAST = { y: 2026, m: 12, d: 10 }, SALARY_START = { y: 2026, m: 12, d: 8 };
   var lastHnry = dayDiff(now, HNRY_LAST) >= 0;
   function nextSalary() {
     var k = Math.max(0, Math.ceil(dayDiff(SALARY_START, now) / 14));
@@ -170,10 +170,10 @@ footer { font-size: 12px; color: var(--muted); padding-top: 4px; }
   function renderNext(extra) {
     var items = [];
     if (lastHnry) {
-      items.push({ d: payday, t: (daysToPay <= 1 ? "Last Hnry pay today." : "Last Hnry pay in " + daysToPay + " days.") + " ~A$700 to BLOW via Wise, ~$1,700 to Emergency, the rest stays in Spending. (Essentials and Leave are already covered.)" });
-      items.push({ d: SALARY_START, t: "First salary pay, around Tue/Wed (date to confirm). $980 to Essentials, $600 to Emergency, the rest stays in Spending." });
+      items.push({ d: payday, t: (daysToPay <= 1 ? "Last Hnry pay today." : "Last Hnry pay in " + daysToPay + " days.") + " $900 back to Leave, ~A$400 to clear the BNZ Visa, ~A$700 to BLOW via Wise, ~$1,000 to Emergency, the rest stays in Spending." });
+      items.push({ d: nextSalary(), t: "Next salary (Tuesday). $980 to Essentials, $600 to Emergency, the rest stays in Spending." });
     } else {
-      items.push({ d: payday, t: (daysToPay <= 1 ? "Salary day (Tue/Wed)." : "Salary in about " + daysToPay + " days (Tue/Wed).") + " $980 to Essentials, $600 to Emergency, the rest stays in Spending. Light pay? Top it up from Leave, $288.46 per unpaid day." });
+      items.push({ d: payday, t: (daysToPay <= 1 ? "Salary day." : "Salary in " + daysToPay + " days (Tuesday).") + " $980 to Essentials, $600 to Emergency, the rest stays in Spending. Light pay? Top it up from Leave, $288.46 per unpaid day." });
     }
     items.push({ d: rent, t: "Rent ($5,214) comes out of Spending around the 18th. Before it does, make sure Spending holds it: your $1,900.52 from Essentials plus Mona's and Gen's shares." });
     var xmas = { y: 2026, m: 12, d: 21 };

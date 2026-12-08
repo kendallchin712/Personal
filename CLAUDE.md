@@ -9,11 +9,10 @@ The last Hnry invoice is 1 Dec (November, 19 days) → pay ~10 Dec.
 **From 1 Dec 2026: full-time employee of Bedford Lane, $75,000 + 12% super,
 paid fortnightly** (~$2,884.62 gross, ~$2,326 net a fortnight; $288.46 a
 weekday). Public holidays, 4 weeks' annual leave and 10 sick days are paid.
-Salary is paid fortnightly on a **Tuesday or Wednesday** (exact day to
-confirm). The first pay is probably Tue 15 / Wed 16 Dec, then 29/30 Dec,
-12/13 Jan, 26/27 Jan, 9/10 Feb and so on. The Morning Brief assumes Tue 15 Dec
-(`SALARY_START` in `morning-brief.html`); fix it once a payslip confirms the
-date. Still to confirm: whether the Christmas shutdown is paid or leave can be
+Salary is paid fortnightly on **Tuesdays**. The first pay landed **Tue 8 Dec
+2026: $1,081.85** (a part fortnight, about 4 days' work). Next: Tue 22 Dec,
+5 Jan, 19 Jan, 2 Feb and so on (`SALARY_START` is 8 Dec in both
+`morning-brief.html` and `money-map.html`). Still to confirm: whether the Christmas shutdown is paid or leave can be
 taken in advance.
 
 Kendall likes direct, blunt, concise answers with real numbers. Use the
@@ -128,9 +127,8 @@ to fix. Kendall changes those settings, not you.
 
 **Dec 10 (last Hnry pay):** Essentials already holds December's share, so no
 Essentials top-up and no Leave transfer (both done from the freed float).
-(revised 3 Dec) ~$890 → Essentials (Dec rent share, after $900 went on
-shopping 1 Dec); $500 → Leave (repays $300 borrowed 26–27 Nov + ~$200 to get
-to Dec 10); ~A$400 → clear the BNZ Visa (NZ$488.14); ~A$700 → BLOW via Wise;
+(revised 8 Dec) Essentials was topped up from the first salary instead;
+$900 → Leave (repays $900 borrowed 26 Nov–7 Dec); ~A$400 → clear the BNZ Visa (NZ$488.14); ~A$700 → BLOW via Wise;
 ~$1,000 → Emergency (with the first salary's $600 the
 safety net reaches $12k, after which the $600 goes to Sharesies); the rest
 stays in Spending for Dec 10–21. There's no Leave draw on Dec 10: the 9 Nov

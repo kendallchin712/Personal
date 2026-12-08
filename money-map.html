@@ -422,7 +422,7 @@
   const EMERGENCY_GOAL = 5000;    // Up Emergency goal for 31 Dec 2026
   const LEAVE_DAY = 288.46;       // one unpaid salary day
   const HNRY_LAST = new Date(2026, 11, 10);    // last Hnry pay, ~10 Dec
-  const SALARY_START = new Date(2026, 11, 15); // first salary pay, assumed Tue 15 Dec, then fortnightly
+  const SALARY_START = new Date(2026, 11, 8); // first salary pay landed Tue 8 Dec, then fortnightly on Tuesdays
   const nextPayday = () => {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     if (today <= HNRY_LAST) return HNRY_LAST;
