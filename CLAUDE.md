@@ -183,6 +183,9 @@ carries Christmas in NZ.
 - **FIRE:** $1.6M. Once the safety net is full, new investing goes into a
   broad, low-cost global index fund in Sharesies (the money reachable before
   60). Don't add to the single stocks.
+- **No AUD → BNZ transfers (Kendall, 10 Dec 2026).** Don't plan Wise top-ups of
+  BLOW or paying the BNZ Visa from Up. NZ spending and the flight back come
+  from Up Spending (the Up card in NZ).
 - **BNZ Advantage Visa:** only NZD bills on it (Spotify, which can't move).
   Clear it in full every month (20.95% interest).
 - **Work expenses** go on the **Hnry Business Mastercard** so they're captured
