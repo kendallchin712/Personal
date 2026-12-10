@@ -170,7 +170,7 @@ footer { font-size: 12px; color: var(--muted); padding-top: 4px; }
   function renderNext(extra) {
     var items = [];
     if (lastHnry) {
-      items.push({ d: payday, t: (daysToPay <= 1 ? "Last Hnry pay today." : "Last Hnry pay in " + daysToPay + " days.") + " $900 back to Leave, ~A$400 to clear the BNZ Visa, ~A$700 to BLOW via Wise, ~$1,000 to Emergency, the rest stays in Spending." });
+      items.push({ d: payday, t: (daysToPay <= 1 ? "Last Hnry pay today." : "Last Hnry pay in " + daysToPay + " days.") + " $900 back to Leave, $1,000 to Emergency, the rest stays in Spending." });
       items.push({ d: nextSalary(), t: "Next salary (Tuesday). $980 to Essentials, $600 to Emergency, the rest stays in Spending." });
     } else {
       items.push({ d: payday, t: (daysToPay <= 1 ? "Salary day." : "Salary in " + daysToPay + " days (Tuesday).") + " $980 to Essentials, $600 to Emergency, the rest stays in Spending. Light pay? Top it up from Leave, $288.46 per unpaid day." });
